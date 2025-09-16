@@ -58,8 +58,8 @@ public class App {
                     String correo = sc.nextLine();
                     dao.consultarPorCorreo(correo);
                 }
-                case 6 -> System.out.println("👋 Saliendo...");
-                default -> System.out.println("⚠ Opción no válida");
+                case 6 -> System.out.println("Saliendo");
+                default -> System.out.println("Opcion no valida");
             }
         } while (opcion != 6);
 

@@ -20,14 +20,14 @@ public class EstudianteCRUD {
             System.out.println("Estudiante insertado correctamente");
         } catch (SQLException e) {
             if (e.getErrorCode() == 1062) {
-                System.out.println("El correo ya existe, debe ser único.");
+                System.out.println("El correo ya existe");
             } else {
                 e.printStackTrace();
             }
         }
     }
 
-    // Actualizar estudiante por correo
+
     public void actualizar(String correo, String nombre, String apellido, int edad, String estadoCivil) {
         String sql = "UPDATE estudiantes SET nombre=?, apellido=?, edad=?, estado_civil=? WHERE correo=?";
         try (Connection conn = DbConexion.conectar();
@@ -41,16 +41,16 @@ public class EstudianteCRUD {
 
             int filas = ps.executeUpdate();
             if (filas > 0) {
-                System.out.println("Estudiante actualizado");
+                System.out.println("El estudiante se ha actualizado correctamente");
             } else {
-                System.out.println("No se encontró estudiante con ese correo");
+                System.out.println("No hay estudiante con este correo");
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
-    // Eliminar estudiante por correo
+
     public void eliminar(String correo) {
         String sql = "DELETE FROM estudiantes WHERE correo=?";
         try (Connection conn = DbConexion.conectar();
@@ -62,14 +62,14 @@ public class EstudianteCRUD {
             if (filas > 0) {
                 System.out.println("Estudiante eliminado");
             } else {
-                System.out.println("No se encontró estudiante con ese correo");
+                System.out.println("No hay estudiante con este correo");
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
-    // Consultar todos
+
     public void consultarTodos() {
         String sql = "SELECT * FROM estudiantes";
         try (Connection conn = DbConexion.conectar();
@@ -90,7 +90,7 @@ public class EstudianteCRUD {
         }
     }
 
-    // Consultar por correo
+
     public void consultarPorCorreo(String correo) {
         String sql = "SELECT * FROM estudiantes WHERE correo=?";
         try (Connection conn = DbConexion.conectar();
