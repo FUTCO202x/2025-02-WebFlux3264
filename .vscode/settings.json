@@ -1,0 +1,10 @@
+{
+    "java.project.sourcePaths": [
+        "TallerJdbc/src",
+        "TallerJdbc/lib"
+    ],
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "c:\\Users\\juano\\Downloads\\mysql-connector-j-9.4.0\\mysql-connector-j-9.4.0\\mysql-connector-j-9.4.0.jar"
+    ]
+}
