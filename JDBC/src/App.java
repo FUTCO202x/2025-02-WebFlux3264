@@ -3,7 +3,7 @@ import java.sql.DriverManager;
 import java.util.Scanner;
 
 public class App {
-    static String url = "jdbc:mysql://localhost:3306/colegio"; // usa la BD que creaste
+    static String url = "jdbc:mysql://localhost:3306/colegio"; 
     static String userName = "root";
     static String password = "Pass_123";
 
@@ -23,7 +23,7 @@ public class App {
                 System.out.println("6. Salir");
                 System.out.print("Seleccione una opción: ");
                 opcion = sc.nextInt();
-                sc.nextLine(); // limpiar buffer
+                sc.nextLine(); 
 
                 switch (opcion) {
                     case 1:
