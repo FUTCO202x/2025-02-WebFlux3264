@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class EstudianteServices {
 
-    // Insertar un estudiante con valores fijos (ejemplo)
+   
     public void insertarEstudiante(Connection conn) throws SQLException {
         String sql = "INSERT INTO Estudiantes (nombre, apellido, correo, edad, estado_civil) " +
                      "VALUES ('Jim', 'Carrey', 'jim@mail.com', 30, 'CASADO')";
@@ -18,7 +18,7 @@ public class EstudianteServices {
         }
     }
 
-    // Insertar estudiante con valores ingresados por teclado
+   
     public void insertarEstudianteConValores(Connection conn) throws SQLException {
         Scanner in = new Scanner(System.in);
 
@@ -30,7 +30,7 @@ public class EstudianteServices {
         String correo = in.nextLine();
         System.out.println("Digite edad del estudiante: ");
         int edad = in.nextInt();
-        in.nextLine(); // limpiar buffer
+        in.nextLine(); 
         System.out.println("Digite estado civil (SOLTERO, CASADO, VIUDO, UNION_LIBRE, DIVORCIADO): ");
         String estadoCivil = in.nextLine();
 
@@ -50,7 +50,7 @@ public class EstudianteServices {
         }
     }
 
-    // Consultar todos los estudiantes
+  
     public void obtenerEstudiantes(Connection conn) throws SQLException {
         String sql = "SELECT * FROM Estudiantes";
         var stm = conn.prepareStatement(sql);
@@ -72,7 +72,7 @@ public class EstudianteServices {
         System.out.println("Consulta finalizada.");
     }
 
-    // Consultar estudiante por correo
+   
     public void obtenerEstudiantePorCorreo(Connection conn, String correo) throws SQLException {
         String sql = "SELECT * FROM Estudiantes WHERE correo = ?";
         var stm = conn.prepareStatement(sql);
@@ -90,7 +90,7 @@ public class EstudianteServices {
         }
     }
 
-    // Actualizar estudiante (nombre, apellido, edad, estado civil)
+   
     public void actualizarEstudiante(Connection conn) throws SQLException {
         Scanner in = new Scanner(System.in);
 
@@ -124,7 +124,7 @@ public class EstudianteServices {
         }
     }
 
-    // Eliminar estudiante
+
     public void eliminarEstudiante(Connection conn) throws SQLException {
         Scanner in = new Scanner(System.in);
         System.out.println("Digite ID del estudiante a eliminar: ");
