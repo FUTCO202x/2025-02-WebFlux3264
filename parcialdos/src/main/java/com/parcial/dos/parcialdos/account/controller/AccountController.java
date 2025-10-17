@@ -21,32 +21,39 @@ public class AccountController {
     }
 
     @PostMapping
-    public ResponseEntity<AccountResponseDTO> create(@RequestBody AccountRequestDTO request) {
-        return null;
+    public ResponseEntity<AccountResponseDTO> create(@RequestBody AccountRequestDTO dto) {
+        return ResponseEntity.status(201).body(service.create(dto));
     }
 
     @GetMapping
-    public ResponseEntity<List<AccountResponseDTO>> getAll() {
-        return null
+    public List<AccountResponseDTO> findAll() {
+        return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AccountResponseDTO> getById(@PathVariable Long id) {
-        return null;
+    public ResponseEntity<AccountResponseDTO> findById(@PathVariable Long id) {
+        AccountResponseDTO dto = service.getById(id);
+        return dto != null ? ResponseEntity.ok(dto) : ResponseEntity.notFound().build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> update(@PathVariable Long id, @RequestBody AccountRequestDTO request) {
-        return null;
+    public ResponseEntity<String> updateBalance(@PathVariable Long id, @RequestBody AccountRequestDTO dto) {
+        String result = service.update(id, dto);
+        return result.equals("Cuenta no encontrada")
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(result);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        return null;
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/{numeroCuenta}")
-    public ResponseEntity<AccountOwnerBalanceDTO> getByNumeroCuenta(@PathVariable String numeroCuenta) {
-        return null;
+    @GetMapping("/number/{numeroCuenta}")
+    public ResponseEntity<AccountOwnerBalanceDTO> findByAccountNumber(@PathVariable String numeroCuenta) {
+        AccountOwnerBalanceDTO dto = service.findByNumeroCuenta(numeroCuenta);
+        return dto != null ? ResponseEntity.ok(dto) : ResponseEntity.notFound().build();
     }
 }
+
