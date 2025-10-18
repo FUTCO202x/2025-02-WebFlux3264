@@ -3,8 +3,40 @@ package com.parcial.dos.parcialdos.account.dto;
 import java.math.BigDecimal;
 
 public class AccountRequestDTO {
-    private String numeroCuenta;
+
+    private String accountNumber;
+    private String ownerName;
+    private BigDecimal balance;
 
     public AccountRequestDTO() {}
 
+    public AccountRequestDTO(String accountNumber, String ownerName, BigDecimal balance) {
+        this.accountNumber = accountNumber;
+        this.ownerName = ownerName;
+        this.balance = balance;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
 }
